@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteSetting {
+  id               Int      @id @default(1)
+  companyName      String
+  tagline          String
+  shortDescription String
+  heroEyebrow      String
+  heroTitle        String
+  heroSubtitle     String
+  heroCtaText      String
+  heroImageUrl     String
+  aboutTitle       String
+  aboutBody        String
+  aboutImageUrl    String
+  stat1Value       String
+  stat1Label       String
+  stat2Value       String
+  stat2Label       String
+  stat3Value       String
+  stat3Label       String
+  address          String
+  city             String
+  phone            String
+  whatsapp         String
+  email            String
+  instagramHandle  String
+  instagramUrl     String
+  workingHours     String
+  mapsEmbedUrl     String
+  mapsLinkUrl      String
+  footerNote       String
+  updatedAt        DateTime @updatedAt
+}
+
+model Service {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  summary     String
+  description String
+  features    String   @default("[]")
+  imageUrl    String
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PortfolioProject {
+  id            Int      @id @default(autoincrement())
+  title         String
+  slug          String   @unique
+  category      String
+  location      String
+  year          String
+  areaSqm       String
+  clientName    String
+  summary       String
+  description   String
+  coverImageUrl String
+  galleryJson   String   @default("[]")
+  featured      Boolean  @default(false)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Testimonial {
+  id             Int      @id @default(autoincrement())
+  clientName     String
+  roleOrLocation String
+  quote          String
+  rating         Int      @default(5)
+  projectLabel   String
+  isActive       Boolean  @default(true)
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model FaqItem {
+  id        Int      @id @default(autoincrement())
+  question  String
+  answer    String
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model OrderPreview {
+  id                   Int       @id @default(autoincrement())
+  orderCode            String    @unique
+  projectTitle         String
+  clientName           String
+  clientPhone          String    @default("")
+  roomType             String
+  status               String    @default("Desain 3D")
+  progress             Int       @default(35)
+  modelFileUrl         String
+  modelFileName        String
+  modelFormat          String
+  modelFileSize        Int       @default(0)
+  dimensionsText       String    @default("")
+  materialsText        String    @default("")
+  designerNotes        String    @default("")
+  estimatedCompletion  String    @default("")
+  clientApprovalStatus String    @default("Menunggu Review")
+  clientFeedback       String    @default("")
+  clientFeedbackAt     DateTime?
+  isPublished          Boolean   @default(true)
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+}
+
+model ContactInquiry {
+  id          Int      @id @default(autoincrement())
+  name        String
+  phone       String
+  email       String   @default("")
+  serviceType String   @default("")
+  location    String   @default("")
+  budgetRange String   @default("")
+  message     String
+  status      String   @default("Baru")
+  adminNotes  String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
